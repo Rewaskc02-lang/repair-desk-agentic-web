@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a campus repair café session with the tools you need.">
+  <meta name="theme-color" content="#f6f3e9">
+  <title>Repair Desk | Campus repair café</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+  <header class="frame header">
+    <a class="wordmark" href="./">Repair<span>Desk</span></a>
+    <nav aria-label="Main navigation"><a href="#sessions">Sessions</a><a href="#assistant">Ask the guide</a></nav>
+  </header>
+  <main class="frame">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="kicker">Campus repair café</p>
+        <h1 id="title">Find a repair session.</h1>
+        <p>Find a session with the tools you need, then reserve a spot to work on your repair.</p>
+        <a class="primary" href="#sessions">Browse sessions</a>
+      </div>
+      <aside class="note">
+        <h2>Demo schedule</h2>
+        <p>Clothing, small electronics and bikes. Sessions and bookings are fictional. Your reservations stay in this browser.</p>
+      </aside>
+    </section>
+
+    <section id="sessions" aria-labelledby="session-title">
+      <div class="section-title"><h2 id="session-title">Upcoming sessions</h2>
+        <label for="tool">Filter by tool <select id="tool"><option value="">All tools</option></select></label>
+      </div>
+      <div class="sessions" id="session-list"></div>
+      <p id="reservation-status" role="status"></p>
+    </section>
+
+    <section id="assistant" aria-labelledby="assistant-title">
+      <div class="section-title"><h2 id="assistant-title">Ask the repair guide</h2><a href="agent-manifest.json">Agent manifest</a></div>
+      <p>Try “Which session has a pump?” or “Help me book a small electronics session.” Set your model provider in the assistant settings. Chat messages and relevant session data go to the provider you choose.</p>
+      <p id="assistant-status" role="status">Loading browser assistant…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="agent-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="frame"><a href="repair_desk.network.json">Agent network JSON</a></footer>
+  <dialog id="reservation" aria-labelledby="reservation-title">
+    <h2 id="reservation-title">Confirm demo reservation</h2>
+    <p id="reservation-details"></p>
+    <p>This only reserves a sample slot in this browser.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Keep browsing</button>
+      <button class="primary" value="confirm">Reserve demo spot</button>
+    </form>
+  </dialog>
+</body>
+</html>

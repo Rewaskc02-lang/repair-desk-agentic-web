@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "repair_desk",
+      "front_man": "repair_guide",
+      "aliases": [
+        "repair_desk",
+        "repair_guide"
+      ],
+      "url": "repair_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

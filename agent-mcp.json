@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "repair_desk",
+  "front_man": "repair_guide",
+  "available": false,
+  "reason": "The site uses browser-local actions."
+}

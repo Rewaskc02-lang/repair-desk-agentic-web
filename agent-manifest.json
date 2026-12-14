@@ -1,0 +1,75 @@
+{
+  "brand": "Repair Desk",
+  "networks": [
+    {
+      "name": "repair_desk",
+      "front_man": "repair_guide",
+      "hocon": "./repair_desk.network.json",
+      "description": "Find a demo repair caf\u00e9 session by item and tools, then reserve a slot with visitor confirmation.",
+      "tags": [
+        "repair",
+        "campus",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "My bike has a flat tyre. Which session has a pump?",
+        "Help me reserve a seat to fix a loose battery cover."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "allowed_peers": [],
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.mjs",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_sessions",
+      "preview_reservation",
+      "confirm_reservation"
+    ]
+  },
+  "theme": {
+    "primary": "#184d3c"
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "repair_desk",
+    "front_man": "repair_guide",
+    "available": false,
+    "reason": "The site uses browser-local actions."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "repair_desk",
+        "front_man": "repair_guide",
+        "aliases": [
+          "repair_desk",
+          "repair_guide"
+        ],
+        "url": "repair_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  }
+}
