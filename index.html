@@ -3,62 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find a campus repair café session with the tools you need.">
-  <meta name="theme-color" content="#f6f3e9">
+  <meta name="description" content="Find tools and volunteer help at a campus repair café. Try a booking on the demo schedule.">
+  <meta name="theme-color" content="#faf9f4">
   <title>Repair Desk | Campus repair café</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="site.mjs"></script>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css?v=workshop">
+  <script type="module" src="./site.mjs?v=workshop"></script>
 </head>
 <body>
-  <header class="frame header">
-    <a class="wordmark" href="./">Repair<span>Desk</span></a>
-    <nav aria-label="Main navigation"><a href="#sessions">Sessions</a><a href="#assistant">Ask the guide</a></nav>
-  </header>
+  <header class="bar"><div class="frame row">
+    <a class="brand" href="./"><img src="mark.svg" alt="" width="43" height="43">Repair Desk</a>
+    <nav aria-label="Main">
+      <button id="mine"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg>My bookings <span id="count">0</span></button>
+      <button id="guide" class="dark" aria-controls="assistant" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v12H10l-6 4v-4H3V5zM7 9h10M7 12h6"/></svg>Ask the guide</button>
+    </nav>
+  </div></header>
   <main class="frame">
-    <section class="intro" aria-labelledby="title">
-      <div>
-        <p class="kicker">Campus repair café</p>
-        <h1 id="title">Find a repair session.</h1>
-        <p>Find a session with the tools you need, then reserve a spot to work on your repair.</p>
-        <a class="primary" href="#sessions">Browse sessions</a>
+    <section id="sessions" aria-labelledby="title">
+      <div class="strap">Campus repair café <span>Demo schedule</span></div>
+      <h1 id="title">What needs fixing?</h1>
+      <p class="lead">Bring your item. Work alongside a volunteer. Use the tools at their bench.</p>
+      <div class="filters">
+        <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" aria-label="Search by item, problem or tool" placeholder="Try “flat tyre”, “torn jeans” or “multimeter”" maxlength="100">
+        </label>
+        <select id="day" aria-label="Filter by day"><option value="">Any day</option><option>Friday</option><option>Saturday</option></select>
+        <select id="tool" aria-label="Filter by tool"><option value="">All tools</option></select>
       </div>
-      <aside class="note">
-        <h2>Demo schedule</h2>
-        <p>Clothing, small electronics and bikes. Sessions and bookings are fictional. Your reservations stay in this browser.</p>
-      </aside>
-    </section>
-
-    <section id="sessions" aria-labelledby="session-title">
-      <div class="section-title"><h2 id="session-title">Upcoming sessions</h2>
-        <label for="tool">Filter by tool <select id="tool"><option value="">All tools</option></select></label>
-      </div>
-      <div class="sessions" id="session-list"></div>
+      <div class="row list-head"><h2 id="session-title" aria-live="polite">Upcoming sessions</h2><button class="link" id="reset" hidden>Clear filters</button></div>
+      <div id="session-list" class="sessions"></div>
+      <div id="empty" hidden><h3 id="empty-title"></h3><p id="empty-text"></p><button id="browse" class="dark">Show all sessions</button></div>
       <p id="reservation-status" role="status"></p>
     </section>
-
-    <section id="assistant" aria-labelledby="assistant-title">
-      <div class="section-title"><h2 id="assistant-title">Ask the repair guide</h2><a href="agent-manifest.json">Agent manifest</a></div>
-      <p>Try “Which session has a pump?” or “Help me book a small electronics session.” Set your model provider in the assistant settings. Chat messages and relevant session data go to the provider you choose.</p>
+    <section id="assistant" aria-labelledby="assistant-title" hidden>
+      <button id="back" class="link">← Back to sessions</button>
+      <div class="row"><h1 id="assistant-title" tabindex="-1">Repair guide</h1></div>
+      <p class="lead">Ask about a tool or request a booking. You always get the final say.</p>
+      <p class="privacy">Use a tool-capable model. Your provider receives chat messages and relevant session details. Avoid personal information. <a href="#sessions" id="direct">Browse without a key</a></p>
       <p id="assistant-status" role="status">Loading browser assistant…</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
-        <div class="agent-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-        </div>
         <div data-ns-slot="settings"></div>
+        <div id="prompts"><button>Which session has a multimeter?</button><button>My bike has a flat tyre. Which session has a pump?</button><button>Book the Small electronics session (ID electronics). Open the confirmation dialog.</button></div>
+        <div class="agent-panels"><div data-ns-slot="chat"></div><div class="side"><div data-ns-slot="agents"></div><div id="guide-bookings" aria-live="polite"></div></div></div>
       </div>
     </section>
   </main>
-  <footer class="frame"><a href="repair_desk.network.json">Agent network JSON</a></footer>
+  <footer class="frame row"><p>Demo only. Sessions are fictional and bookings stay in this browser.</p>
+    <div><a href="agent-manifest.json">Manifest</a><a href="repair_desk.network.json">Agent network</a><a href="https://github.com/Rewaskc02-lang/repair-desk-agentic-web">Source ↗</a></div>
+  </footer>
   <dialog id="reservation" aria-labelledby="reservation-title">
+    <div class="strap">Campus repair café</div>
     <h2 id="reservation-title">Confirm demo reservation</h2>
-    <p id="reservation-details"></p>
-    <p>This only reserves a sample slot in this browser.</p>
-    <form method="dialog">
-      <button value="cancel" autofocus>Keep browsing</button>
-      <button class="primary" value="confirm">Reserve demo spot</button>
-    </form>
+    <div id="reservation-details"></div>
+    <p id="note"></p>
+    <form method="dialog"><button class="outline" value="cancel" autofocus>Keep browsing</button><button class="dark" id="confirm" value="confirm">Reserve demo spot</button></form>
   </dialog>
 </body>
 </html>
